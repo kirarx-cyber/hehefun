@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>netflix & chill?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,700;9..144,900&family=Inter:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --bg: #fffaea;
+    --bg-2: #fff1c2;
+    --ink: #2a1f00;
+    --pink: #ffd84d;
+    --pink-press: #ffc81f;
+    --pink-shadow: #c9971a;
+    --muted: #7a6a3a;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: 'Inter', system-ui, sans-serif;
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 600px at 20% 0%, var(--bg-2) 0%, transparent 60%),
+      radial-gradient(1000px 500px at 100% 100%, #fff4cc 0%, transparent 55%),
+      var(--bg);
+    overflow: hidden;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      radial-gradient(circle at 1px 1px, rgba(0,0,0,0.045) 1px, transparent 0);
+    background-size: 22px 22px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .stage {
+    position: relative;
+    height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 32px 20px;
+    z-index: 1;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 28px;
+    padding: 32px 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: opacity .55s ease, transform .55s ease, visibility 0s linear .55s;
+  }
+
+  .screen.active {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity .55s ease, transform .55s ease, visibility 0s linear 0s;
+  }
+
+  .kicker {
+    font-family: 'Caveat', cursive;
+    font-size: 26px;
+    color: var(--ink);
+    transform: rotate(-3deg);
+    text-align: center;
+    line-height: 1.1;
+    max-width: 320px;
+  }
+
+  .title {
+    font-family: 'Fraunces', 'Times New Roman', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 8vw, 84px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    text-align: center;
+    margin: 0;
+  }
+  .title .small {
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+    font-size: 0.55em;
+    display: block;
+    color: var(--muted);
+    letter-spacing: 0;
+    margin-bottom: 8px;
+  }
+
+  .hero {
+    width: clamp(180px, 32vw, 280px);
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 24px rgba(190, 140, 30, 0.28));
+    animation: float 4.5s ease-in-out infinite;
+  }
+  .hero.bee  { animation: float 4.2s ease-in-out infinite, wiggle 5.5s ease-in-out infinite; }
+  .hero.beetle { animation: float 4s ease-in-out infinite, spinJoy 6s ease-in-out infinite; }
+  .hero.sad  { animation: floatLow 5s ease-in-out infinite, tiltSad 6s ease-in-out infinite; filter: drop-shadow(0 10px 18px rgba(80,80,90,0.35)) saturate(0.85); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-12px); }
+  }
+  @keyframes floatLow {
+    0%, 100% { transform: translateY(2px) rotate(-2deg); }
+    50%      { transform: translateY(-4px) rotate(-2deg); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+    50%      { transform: translateY(-12px) rotate(1.5deg); }
+  }
+  @keyframes spinJoy {
+    0%, 100% { transform: translateY(0) rotate(-3deg); }
+    50%      { transform: translateY(-14px) rotate(3deg); }
+  }
+  @keyframes tiltSad {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(-6deg); }
+  }
+
+  .buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .btn {
+    --c: var(--pink);
+    appearance: none;
+    border: 2px solid #2a1a1f;
+    background: var(--c);
+    color: #2a1a1f;
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    padding: 16px 36px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 4px 5px 0 0 var(--pink-shadow);
+    transition: transform .12s ease, box-shadow .12s ease, background .15s ease;
+    text-transform: lowercase;
+  }
+  .btn:hover  { transform: translate(-1px, -1px); box-shadow: 5px 6px 0 0 var(--pink-shadow); background: #ffe680; }
+  .btn:active { transform: translate(3px, 3px);  box-shadow: 1px 2px 0 0 var(--pink-shadow); background: var(--pink-press); }
+
+  .btn.big { font-size: 26px; padding: 18px 44px; }
+
+  .btn.ghost {
+    background: transparent;
+    box-shadow: 4px 5px 0 0 #c9a96a;
+  }
+  .btn.ghost:hover { background: #fffbe5; }
+
+  .tag {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    color: var(--muted);
+    transform: rotate(-4deg);
+    max-width: 220px;
+    line-height: 1.05;
+  }
+
+  .corner {
+    position: absolute;
+    bottom: 18px;
+    right: 22px;
+    font-family: 'Caveat', cursive;
+    font-size: 20px;
+    color: var(--muted);
+    opacity: 0.7;
+  }
+
+  /* Floating hearts/sparkles */
+  .sparkles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+  .sparkle {
+    position: absolute;
+    font-size: 22px;
+    opacity: 0;
+    animation: rise 4s linear infinite;
+    color: #e0a800;
+    font-family: 'Caveat', cursive;
+    font-weight: 700;
+  }
+  @keyframes rise {
+    0%   { transform: translateY(20px) scale(0.6); opacity: 0; }
+    20%  { opacity: 1; }
+    100% { transform: translateY(-120px) scale(1.1); opacity: 0; }
+  }
+
+  @media (max-width: 480px) {
+    .kicker { font-size: 22px; }
+    .btn { font-size: 18px; padding: 14px 28px; }
+    .btn.big { font-size: 20px; padding: 16px 32px; }
+    .tag { font-size: 18px; top: 14px; left: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <!-- ЭКРАН 1 -->
+  <section class="screen active" id="screen-1">
+    <h1 class="title">
+      смотрим квартиру<br/>и перевозим вещи, заи?
+    </h1>
+    <img class="hero bee" src="images/bimbo-bee.png" alt="пчёлка смотрит в душу" />
+    <div class="buttons">
+      <button class="btn big" onclick="go('yes')">да</button>
+      <button class="btn big ghost" onclick="go('no')">нет</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН ДА -->
+  <section class="screen" id="screen-yes">
+    <div class="sparkles" id="sparkles"></div>
+    <div class="kicker">ну наконец-то!!</div>
+    <h1 class="title">
+      <span class="small">правильный ответ</span>
+      ура, отмена<br/>суицидальных<br/>мыслей на вечер
+    </h1>
+    <img class="hero beetle" src="images/beetle.jpg" alt="радостный жук" />
+    <div class="buttons">
+      <button class="btn big" onclick="celebrate()">ухуууу, жду</button>
+    </div>
+  </section>
+
+  <!-- ЭКРАН НЕТ -->
+  <section class="screen" id="screen-no">
+    <h1 class="title">
+      выбрали плакать вечером,<br/>а не хихикать
+    </h1>
+    <img class="hero sad" src="images/sad-bee.jpg" alt="грустная пчела" />
+    <div class="buttons">
+      <button class="btn big" onclick="go('1')">неправильный ответ</button>
+    </div>
+  </section>
+
+</div>
+
+<script>
+  function go(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    const map = { '1': 'screen-1', 'yes': 'screen-yes', 'no': 'screen-no' };
+    document.getElementById(map[id]).classList.add('active');
+    if (id === 'yes') spawnSparkles();
+  }
+
+  function celebrate() {
+    spawnSparkles(40);
+    const btn = event.currentTarget;
+    btn.disabled = true;
+    btn.textContent = 'уже в пути ♡';
+  }
+
+  function spawnSparkles(count = 18) {
+    const box = document.getElementById('sparkles');
+    if (!box) return;
+    box.innerHTML = '';
+    const chars = ['♡', '✿', '✦', '♥', '*'];
+    for (let i = 0; i < count; i++) {
+      const s = document.createElement('span');
+      s.className = 'sparkle';
+      s.textContent = chars[i % chars.length];
+      s.style.left = (5 + Math.random() * 90) + '%';
+      s.style.top = (50 + Math.random() * 40) + '%';
+      s.style.animationDelay = (Math.random() * 3) + 's';
+      s.style.fontSize = (16 + Math.random() * 18) + 'px';
+      box.appendChild(s);
+    }
+  }
+</script>
+
+</body>
+</html>
